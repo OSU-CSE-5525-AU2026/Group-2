@@ -29,6 +29,7 @@ module load python/3.12 && source .venv/bin/activate
    ```
 
    For long runs, submit it as a job instead: `sbatch slurm/eval.sbatch experiments/baseline.yaml`.
+   It can run for 2 days; add `-t 4-00:00:00` after `sbatch` for longer (Cardinal allows up to 7).
 
 3. Stop the server: `../bv_llm_host/scripts/stop.sh qwen3-8b`. Check what is running with
    `../bv_llm_host/scripts/status.sh`.

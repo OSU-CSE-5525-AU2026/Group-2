@@ -2,7 +2,7 @@
 #SBATCH --job-name=decompile-eval
 #SBATCH --account=PAS3239
 #SBATCH --cpus-per-task=8
-#SBATCH --time=06:00:00
+#SBATCH --time=2-00:00:00
 #SBATCH --output=results/slurm-%j.out
 
 set -euo pipefail
