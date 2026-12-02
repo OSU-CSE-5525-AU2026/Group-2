@@ -39,6 +39,7 @@ models:
 
   qwen3.6-35b-fp8:
     base_url: local:qwen3.6-35b-fp8
+    concurrency: 128
     params:
       temperature: 0
       max_tokens: 16384
@@ -59,13 +60,6 @@ models:
 
   muse-glimmer-30b-fp8:
     base_url: local:muse-glimmer-30b-fp8
-    concurrency: 128
-    params:
-      temperature: 0
-      max_tokens: 16384
-
-  inkling-2-mini:
-    base_url: local:inkling-2-mini
     concurrency: 128
     params:
       temperature: 0
