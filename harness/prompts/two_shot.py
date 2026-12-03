@@ -4,7 +4,7 @@ from pathlib import Path
 
 from .common import assistant, instruction
 
-EXAMPLES = Path(__file__).parent / "few_shot" / "examples.json"
+EXAMPLES = Path(__file__).parent / "examples" / "examples.json"
 
 
 @cache

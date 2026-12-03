@@ -44,7 +44,7 @@ An experiment file sets the defaults:
 ```yaml
 # experiments/baseline.yaml
 models: [qwen3-8b]                                        # names from models.yaml
-prompts: [zero_shot, structured, self_review, few_shot]
+prompts: [zero_shot, two_shot, structured, self_review]
 opt: [O0]                                                 # O0 O1 O2 O3, or all
 tasks: all                                                # or 0-19, or 0,5,10-12
 samples: 1
@@ -53,7 +53,7 @@ samples: 1
 Flags override them for one run:
 
 ```bash
-python -m harness run experiments/baseline.yaml --opt O0 O2 --tasks 0-19 --prompts zero_shot few_shot
+python -m harness run experiments/baseline.yaml --opt O0 O2 --tasks 0-19 --prompts zero_shot two_shot
 ```
 
 Stages can also run on their own: `generate` (query the model), `evaluate` (re-grade saved replies),
@@ -67,15 +67,17 @@ bv_llm_host server of that name. Any OpenAI-compatible API works too, for exampl
 
 ## Prompts
 
+All four share one instruction: decompile the AT&T objdump output of `func0` (built with the
+task's gcc optimization level) into C that behaves identically, with the exact signature, the
+needed `#include`s, no `main`, and the answer in one ```c block.
+
 | Prompt | What the model gets |
 |---|---|
-| `zero_shot` | the assembly and an instruction to decompile it |
-| `structured` | the same, plus steps to work through first: signature, locals, control flow, memory, calls |
-| `self_review` | a zero-shot answer, then a second turn asking it to check and fix that answer |
-| `few_shot` | three solved examples at the same optimization level first |
-| `one_shot` | the first solved example at the same optimization level, then the zero-shot prompt |
-| `two_shot` | the first two solved examples, then the zero-shot prompt |
-| `no_prompt` | only the assembly, with no instruction (replies without a ```c block grade as `no_code`) |
+| `zero_shot` | the instruction and the assembly |
+| `two_shot` | two solved examples at the same optimization level first, each an instruction turn and a ```c answer turn, then the zero-shot prompt |
+| `structured` | the instruction plus steps to work through before answering: signature (calling convention and type clues), locals, control flow, memory, calls |
+| `self_review` | the zero-shot prompt, then a second turn asking it to check its answer against the assembly and return a corrected function |
 
-To compare zero, one and two examples against no prompt at all: `python -m harness run experiments/shot_comparison.yaml --wait`.
+The two examples are `harness/prompts/examples/*.c`. After editing them, rebuild their assembly on Cardinal with
+`python -m harness build-examples`, so it matches the benchmark's gcc and objdump format.
 

@@ -1,16 +1,16 @@
-PROMPT = """Decompile the following x86-64 assembly (compiled with gcc -{opt}) into functionally equivalent C code. The function is named func0.
+from .common import INTRO, REQUIREMENTS, user
 
-Work through it in this order before writing any code:
-1. Signature: which registers carry the arguments, their likely types and signedness, and the return type.
-2. Locals: stack slots and registers that hold local variables, and their types.
-3. Control flow: map every jump target to the branches and loops it forms, including loop bounds and exit conditions.
+STEPS = """Before writing any code, work through the assembly in this order:
+1. Signature: integer and pointer arguments arrive in %rdi, %rsi, %rdx, %rcx, %r8 and %r9, and floating-point arguments in %xmm0 to %xmm7. The result is returned in %eax/%rax or %xmm0. Use register widths (%edi versus %rdi), extensions (movsbl, movzbl, movslq) and scalar float instructions (ss versus sd) to pin down each type and its signedness.
+2. Locals: which registers and stack slots hold local variables, and their types.
+3. Control flow: map every jump target to the branches and loops it forms, with loop bounds and exit conditions. At higher optimization levels, loops may be rotated, unrolled or vectorized, and division by a constant may appear as a multiplication and shifts.
 4. Memory: loads, stores, pointer arithmetic and array indexing, with element sizes.
-5. Calls: library or other functions that are called and the arguments passed to them.
+5. Calls: which library functions are called, with which arguments, and how their results are used."""
 
-Then give the C function (plus any #includes it needs) in a single ```c code block at the end.
-
-{asm}"""
+PROMPT = "\n\n".join(
+    [INTRO, STEPS, REQUIREMENTS, "Then answer with the complete function in a single ```c code block at the end.", "{asm}"]
+)
 
 
 async def run(task, chat):
-    return [await chat([{"role": "user", "content": PROMPT.format(asm=task.asm, opt=task.opt)}])]
+    return [await chat([user(PROMPT.format(asm=task.asm, opt=task.opt))])]

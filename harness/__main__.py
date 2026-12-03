@@ -4,7 +4,7 @@ import asyncio
 from .analyze import analyze
 from .config import load_experiment
 from .evaluate import evaluate
-from .fewshot import build
+from .examples import build
 from .generate import generate
 
 

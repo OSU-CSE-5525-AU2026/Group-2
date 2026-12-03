@@ -1,0 +1,50 @@
+{
+  "O0": [
+    {
+      "name": "deltas",
+      "c": "#include <stdlib.h>\n\ndouble *func0(const double *x, int n, int *out_n) {\n    double *diffs = malloc(n * sizeof(double));\n    *out_n = 0;\n    for (int i = 1; i < n; i++)\n        diffs[(*out_n)++] = x[i] - x[i - 1];\n    return diffs;\n}",
+      "asm": "<func0>:\nendbr64\npush   %rbp\nmov    %rsp,%rbp\nsub    $0x30,%rsp\nmov    %rdi,-0x18(%rbp)\nmov    %esi,-0x1c(%rbp)\nmov    %rdx,-0x28(%rbp)\nmov    -0x1c(%rbp),%eax\ncltq\nshl    $0x3,%rax\nmov    %rax,%rdi\ncall   1050 <malloc@plt>\nmov    %rax,-0x10(%rbp)\nmov    -0x28(%rbp),%rax\nmovl   $0x0,(%rax)\nmovl   $0x1,-0x4(%rbp)\njmp    11f4 <func0+0x9b>\nmov    -0x4(%rbp),%eax\ncltq\nlea    0x0(,%rax,8),%rdx\n00\nmov    -0x18(%rbp),%rax\nadd    %rdx,%rax\nmovsd  (%rax),%xmm0\nmov    -0x4(%rbp),%eax\ncltq\nshl    $0x3,%rax\nlea    -0x8(%rax),%rdx\nmov    -0x18(%rbp),%rax\nadd    %rdx,%rax\nmovsd  (%rax),%xmm1\nmov    -0x28(%rbp),%rax\nmov    (%rax),%eax\nlea    0x1(%rax),%ecx\nmov    -0x28(%rbp),%rdx\nmov    %ecx,(%rdx)\ncltq\nlea    0x0(,%rax,8),%rdx\n00\nmov    -0x10(%rbp),%rax\nadd    %rdx,%rax\nsubsd  %xmm1,%xmm0\nmovsd  %xmm0,(%rax)\naddl   $0x1,-0x4(%rbp)\nmov    -0x4(%rbp),%eax\ncmp    -0x1c(%rbp),%eax\njl     1198 <func0+0x3f>\nmov    -0x10(%rbp),%rax\nleaveq\nret\n"
+    },
+    {
+      "name": "last_index",
+      "c": "int func0(const char *s, char ch) {\n    int last = -1;\n    for (int i = 0; s[i] != '\\0'; i++)\n        if (s[i] == ch)\n            last = i;\n    return last;\n}",
+      "asm": "<func0>:\nendbr64\npush   %rbp\nmov    %rsp,%rbp\nmov    %rdi,-0x18(%rbp)\nmov    %esi,%eax\nmov    %al,-0x1c(%rbp)\nmovl   $0xffffffff,-0x4(%rbp)\nmovl   $0x0,-0x8(%rbp)\njmp    1179 <func0+0x40>\nmov    -0x8(%rbp),%eax\nmovslq %eax,%rdx\nmov    -0x18(%rbp),%rax\nadd    %rdx,%rax\nmovzbl (%rax),%eax\ncmp    %al,-0x1c(%rbp)\njne    1175 <func0+0x3c>\nmov    -0x8(%rbp),%eax\nmov    %eax,-0x4(%rbp)\naddl   $0x1,-0x8(%rbp)\nmov    -0x8(%rbp),%eax\nmovslq %eax,%rdx\nmov    -0x18(%rbp),%rax\nadd    %rdx,%rax\nmovzbl (%rax),%eax\ntest   %al,%al\njne    115a <func0+0x21>\nmov    -0x4(%rbp),%eax\npop    %rbp\nret\n"
+    }
+  ],
+  "O1": [
+    {
+      "name": "deltas",
+      "c": "#include <stdlib.h>\n\ndouble *func0(const double *x, int n, int *out_n) {\n    double *diffs = malloc(n * sizeof(double));\n    *out_n = 0;\n    for (int i = 1; i < n; i++)\n        diffs[(*out_n)++] = x[i] - x[i - 1];\n    return diffs;\n}",
+      "asm": "<func0>:\nendbr64\npush   %r12\npush   %rbp\npush   %rbx\nmov    %rdi,%r12\nmov    %esi,%ebp\nmov    %rdx,%rbx\nmovslq %esi,%rdi\nshl    $0x3,%rdi\ncall   1050 <malloc@plt>\nmovl   $0x0,(%rbx)\ncmp    $0x1,%ebp\njle    11b0 <func0+0x57>\nmov    %r12,%rdx\nlea    -0x2(%rbp),%ecx\nlea    0x8(%r12,%rcx,8),%rdi\nmovsd  0x8(%rdx),%xmm0\nmovsd  (%rdx),%xmm1\nmov    (%rbx),%ecx\nlea    0x1(%rcx),%esi\nmov    %esi,(%rbx)\nmovslq %ecx,%rcx\nsubsd  %xmm1,%xmm0\nmovsd  %xmm0,(%rax,%rcx,8)\nadd    $0x8,%rdx\ncmp    %rdi,%rdx\njne    118b <func0+0x32>\npop    %rbx\npop    %rbp\npop    %r12\nret\n"
+    },
+    {
+      "name": "last_index",
+      "c": "int func0(const char *s, char ch) {\n    int last = -1;\n    for (int i = 0; s[i] != '\\0'; i++)\n        if (s[i] == ch)\n            last = i;\n    return last;\n}",
+      "asm": "<func0>:\nendbr64\nmovzbl (%rdi),%edx\ntest   %dl,%dl\nje     1163 <func0+0x2a>\nmov    $0x0,%eax\nmov    $0xffffffff,%ecx\ncmp    %dl,%sil\ncmove  %eax,%ecx\nadd    $0x1,%rax\nmovzbl (%rdi,%rax,1),%edx\ntest   %dl,%dl\njne    114e <func0+0x15>\nmov    %ecx,%eax\nret\nmov    $0xffffffff,%ecx\njmp    1160 <func0+0x27>\n"
+    }
+  ],
+  "O2": [
+    {
+      "name": "deltas",
+      "c": "#include <stdlib.h>\n\ndouble *func0(const double *x, int n, int *out_n) {\n    double *diffs = malloc(n * sizeof(double));\n    *out_n = 0;\n    for (int i = 1; i < n; i++)\n        diffs[(*out_n)++] = x[i] - x[i - 1];\n    return diffs;\n}",
+      "asm": "<func0>:\nendbr64\npush   %r12\nmov    %rdx,%r12\npush   %rbp\npush   %rbx\nmov    %rdi,%rbx\nmovslq %esi,%rdi\nmov    %rdi,%rbp\nshl    $0x3,%rdi\ncall   1050 <malloc@plt>\nmovl   $0x0,(%r12)\n00\ncmp    $0x1,%ebp\njle    11c5 <func0+0x55>\nlea    -0x1(%rbp),%edi\nxor    %ecx,%ecx\nmov    %rdi,%rbp\nnopw   0x0(%rax,%rax,1)\nmovsd  0x8(%rbx,%rcx,8),%xmm0\nsubsd  (%rbx,%rcx,8),%xmm0\nmovsd  %xmm0,(%rax,%rcx,8)\nadd    $0x1,%rcx\ncmp    %rcx,%rdi\njne    11a8 <func0+0x38>\nmov    %ebp,(%r12)\npop    %rbx\npop    %rbp\npop    %r12\nret\n"
+    },
+    {
+      "name": "last_index",
+      "c": "int func0(const char *s, char ch) {\n    int last = -1;\n    for (int i = 0; s[i] != '\\0'; i++)\n        if (s[i] == ch)\n            last = i;\n    return last;\n}",
+      "asm": "<func0>:\nendbr64\nmovzbl (%rdi),%edx\ntest   %dl,%dl\nje     1180 <func0+0x30>\nxor    %eax,%eax\nmov    $0xffffffff,%r8d\nnopl   0x0(%rax,%rax,1)\ncmp    %dl,%sil\ncmove  %eax,%r8d\nadd    $0x1,%rax\nmovzbl (%rdi,%rax,1),%edx\ntest   %dl,%dl\njne    1168 <func0+0x18>\nmov    %r8d,%eax\nret\nnop\nmov    $0xffffffff,%r8d\nmov    %r8d,%eax\nret\n"
+    }
+  ],
+  "O3": [
+    {
+      "name": "deltas",
+      "c": "#include <stdlib.h>\n\ndouble *func0(const double *x, int n, int *out_n) {\n    double *diffs = malloc(n * sizeof(double));\n    *out_n = 0;\n    for (int i = 1; i < n; i++)\n        diffs[(*out_n)++] = x[i] - x[i - 1];\n    return diffs;\n}",
+      "asm": "<func0>:\nendbr64\npush   %r12\npush   %rbp\nmov    %rdx,%rbp\npush   %rbx\nmov    %rdi,%rbx\nmovslq %esi,%rdi\nmov    %rdi,%r12\nshl    $0x3,%rdi\ncall   1050 <malloc@plt>\nmovl   $0x0,0x0(%rbp)\ncmp    $0x1,%r12d\njle    11f5 <func0+0x85>\nlea    -0x1(%r12),%esi\ncmp    $0x2,%r12d\nje     11fa <func0+0x8a>\nmov    %esi,%ecx\nxor    %edx,%edx\nshr    %ecx\nshl    $0x4,%rcx\nnop\nmovupd 0x8(%rbx,%rdx,1),%xmm0\nmovupd (%rbx,%rdx,1),%xmm1\nsubpd  %xmm1,%xmm0\nmovups %xmm0,(%rax,%rdx,1)\nadd    $0x10,%rdx\ncmp    %rdx,%rcx\njne    11b0 <func0+0x40>\nmov    %esi,%ecx\nmov    %esi,%edx\nand    $0xfffffffe,%ecx\nor     $0x1,%edx\ntest   $0x1,%sil\nje     11f2 <func0+0x82>\nmovslq %edx,%rdx\nmovslq %ecx,%rcx\nmovsd  (%rbx,%rdx,8),%xmm0\nsubsd  -0x8(%rbx,%rdx,8),%xmm0\nmovsd  %xmm0,(%rax,%rcx,8)\nmov    %esi,0x0(%rbp)\npop    %rbx\npop    %rbp\npop    %r12\nret\nxor    %ecx,%ecx\nmov    $0x1,%edx\njmp    11dc <func0+0x6c>\n"
+    },
+    {
+      "name": "last_index",
+      "c": "int func0(const char *s, char ch) {\n    int last = -1;\n    for (int i = 0; s[i] != '\\0'; i++)\n        if (s[i] == ch)\n            last = i;\n    return last;\n}",
+      "asm": "<func0>:\nendbr64\nmovzbl (%rdi),%edx\ntest   %dl,%dl\nje     1180 <func0+0x30>\nxor    %eax,%eax\nmov    $0xffffffff,%r8d\nnopl   0x0(%rax,%rax,1)\ncmp    %sil,%dl\ncmove  %eax,%r8d\nadd    $0x1,%rax\nmovzbl (%rdi,%rax,1),%edx\ntest   %dl,%dl\njne    1168 <func0+0x18>\nmov    %r8d,%eax\nret\nnop\nmov    $0xffffffff,%r8d\nmov    %r8d,%eax\nret\n"
+    }
+  ]
+}
