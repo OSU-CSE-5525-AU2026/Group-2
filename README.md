@@ -73,4 +73,9 @@ bv_llm_host server of that name. Any OpenAI-compatible API works too, for exampl
 | `structured` | the same, plus steps to work through first: signature, locals, control flow, memory, calls |
 | `self_review` | a zero-shot answer, then a second turn asking it to check and fix that answer |
 | `few_shot` | three solved examples at the same optimization level first |
+| `one_shot` | the first solved example at the same optimization level, then the zero-shot prompt |
+| `two_shot` | the first two solved examples, then the zero-shot prompt |
+| `no_prompt` | only the assembly, with no instruction (replies without a ```c block grade as `no_code`) |
+
+To compare zero, one and two examples against no prompt at all: `python -m harness run experiments/shot_comparison.yaml --wait`.
 
