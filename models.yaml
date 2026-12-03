@@ -48,7 +48,9 @@ models:
     base_url: local:qwen3.8-27b-fp8
     concurrency: 32
     params:
-      temperature: 0
+      temperature: 1.0
+      top_p: 0.95
+      top_k: 20
       max_tokens: 32768
 
   gemma-4-31b-fp8:
