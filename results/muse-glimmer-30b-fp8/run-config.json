@@ -1,0 +1,80 @@
+{
+  "experiment": "/fs/ess/PAS3239/group2/Group-2/experiments/bench-muse-glimmer-30b-fp8-budget48k.yaml",
+  "model": "muse-glimmer-30b-fp8",
+  "server": "local:muse-glimmer-30b-fp8-akuppa123-budget48k",
+  "params": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "thinking_token_budget": 49152,
+    "max_tokens": 57344
+  },
+  "concurrency": 48,
+  "context_limit": 65536,
+  "vllm": "0.34.0",
+  "expected": 656,
+  "tasks": 164,
+  "opt": [
+    "O1"
+  ],
+  "prompts": [
+    "zero_shot",
+    "two_shot",
+    "structured",
+    "self_review"
+  ],
+  "samples": 1,
+  "prompt_versions": {
+    "zero_shot": "736e567f7852",
+    "two_shot": "858ee466cd85",
+    "structured": "a15bec850981",
+    "self_review": "b5c2173277c8"
+  },
+  "commit": "8c767b1",
+  "preflight": {
+    "passed": true,
+    "checks": {
+      "transition_at_reasoning_end": true,
+      "c_code_block": true,
+      "finish_reason_stop": true,
+      "forced_cutoff64_verified": true,
+      "c_compiles": true
+    },
+    "diagnostic_prime_tests": {
+      "passed": false,
+      "returncode": -6,
+      "stderr": "check: /tmp/tmpa2w1waon/check.c:72: main: Assertion `func0(3)==1' failed.\n"
+    },
+    "checked_at": "2026-12-04T17:55:57.690517+00:00",
+    "usage": {
+      "prompt_tokens": 168,
+      "total_tokens": 2584,
+      "completion_tokens": 2416,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "response_file": "/fs/ess/PAS3239/group2/Group-2/.context/muse-budget48k-20261204/preflight-response.json"
+  },
+  "server_config": {
+    "job": "17571850",
+    "name": "muse-glimmer-30b-fp8-akuppa123-budget48k",
+    "model": "RedHatAI/Muse-Glimmer-30B-FP8-block",
+    "args": [
+      "--max-model-len",
+      "65536",
+      "--reasoning-parser",
+      "muse_glimmer_budget",
+      "--reasoning-parser-plugin",
+      "/fs/ess/PAS3239/group2/Group-2/slurm/muse_budget_parser.py",
+      "--reasoning-config",
+      "{\"reasoning_end_str\": \"\\n\\nI should now provide my best answer based on the reasoning so far.\\n<|eom|><|start|>assistant to=user<|message|>\\n\\n\"}",
+      "--max-num-seqs",
+      "64"
+    ],
+    "walltime": "01:00:00",
+    "log": "/fs/ess/PAS3239/group2/bv_llm_host/logs/muse-glimmer-30b-fp8-akuppa123-budget48k-17571850.out",
+    "auto_resubmit": true,
+    "partition": "debug"
+  }
+}

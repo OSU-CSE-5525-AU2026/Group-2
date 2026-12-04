@@ -1,0 +1,6 @@
+model,prompt,tasks,passed,pass_rate,pass_rate_95ci,compile_rate,test_fail,runtime_error,timeout,compile_error,no_code,cut_off,hit_thinking_budget,pass_rate_when_budget_hit,pass_rate_otherwise,avg_output_tokens,avg_minutes
+muse-glimmer-30b-fp8,zero_shot,164,64,39.0%,31.9% to 46.7%,99.4%,98,0,1,1,0,0,0,,39.0%,21529,8.7
+muse-glimmer-30b-fp8,two_shot,164,62,37.8%,30.7% to 45.4%,97.6%,97,1,0,4,0,0,0,,37.8%,13411,5.3
+muse-glimmer-30b-fp8,structured,164,66,40.2%,33.0% to 47.9%,97.6%,91,3,0,4,0,0,0,,40.2%,22145,8.9
+muse-glimmer-30b-fp8,self_review,164,65,39.6%,32.5% to 47.3%,98.8%,96,0,1,2,0,0,2,0.0%,40.1%,40308,15.9
+muse-glimmer-30b-fp8,all,656,257,39.2%,35.5% to 43.0%,98.3%,382,4,2,11,0,0,2,0.0%,39.3%,24348,9.7
