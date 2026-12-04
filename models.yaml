@@ -46,7 +46,7 @@ models:
 
   qwen3.8-27b-fp8:
     base_url: local:qwen3.8-27b-fp8
-    concurrency: 12
+    concurrency: 20
     params:
       temperature: 1.0
       top_p: 0.95
