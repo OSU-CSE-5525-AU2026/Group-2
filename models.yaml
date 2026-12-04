@@ -51,7 +51,11 @@ models:
       temperature: 1.0
       top_p: 0.95
       top_k: 20
-      max_tokens: 65536
+      min_p: 0.0
+      presence_penalty: 0.0
+      repetition_penalty: 1.0
+      thinking_token_budget: 49152
+      max_tokens: 57344
 
   gemma-4-31b-fp8:
     base_url: local:gemma-4-31b-fp8
