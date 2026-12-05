@@ -76,10 +76,18 @@ class ChatClient:
                 resp = await self.client.chat.completions.create(
                     model=self.model, messages=messages, extra_body=self.config.params
                 )
-                break
             except APIConnectionError:
                 if self.local is None or attempt == RECONNECT_ATTEMPTS:
                     raise
+                await self.reconnect(url)
+                continue
+            if resp.choices[0].finish_reason != "abort":
+                break
+            if attempt == RECONNECT_ATTEMPTS:
+                raise RuntimeError(f"request aborted by the server {RECONNECT_ATTEMPTS + 1} times")
+            if self.local is None:
+                await asyncio.sleep(POLL_SECONDS)
+            else:
                 await self.reconnect(url)
         choice = resp.choices[0]
         extra = choice.message.model_extra or {}
