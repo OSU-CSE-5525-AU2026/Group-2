@@ -1,4 +1,9 @@
 model,prompt,tasks,passed,pass_rate,pass_rate_95ci,compile_rate,test_fail,runtime_error,timeout,compile_error,no_code,cut_off,hit_thinking_budget,pass_rate_when_budget_hit,pass_rate_otherwise,avg_output_tokens,avg_minutes
+qwen3.8-27b-fp8,zero_shot,164,85,51.8%,44.2% to 59.3%,92.7%,62,2,3,12,0,0,98,31.6%,81.8%,43986,23.0
+qwen3.8-27b-fp8,two_shot,164,93,56.7%,49.1% to 64.1%,96.3%,60,5,0,6,0,0,63,28.6%,74.3%,36073,19.0
+qwen3.8-27b-fp8,structured,164,93,56.7%,49.1% to 64.1%,92.1%,56,2,0,13,0,0,80,35.0%,77.4%,41537,22.2
+qwen3.8-27b-fp8,self_review,164,100,61.0%,53.3% to 68.1%,98.8%,59,2,1,2,0,0,105,49.5%,81.4%,81946,43.8
+qwen3.8-27b-fp8,all,656,371,56.6%,52.7% to 60.3%,95.0%,237,11,4,33,0,0,346,37.3%,78.1%,50885,27.0
 muse-glimmer-30b-fp8,zero_shot,164,64,39.0%,31.9% to 46.7%,99.4%,98,0,1,1,0,0,0,,39.0%,21529,8.7
 muse-glimmer-30b-fp8,two_shot,164,62,37.8%,30.7% to 45.4%,97.6%,97,1,0,4,0,0,0,,37.8%,13411,5.3
 muse-glimmer-30b-fp8,structured,164,66,40.2%,33.0% to 47.9%,97.6%,91,3,0,4,0,0,0,,40.2%,22145,8.9

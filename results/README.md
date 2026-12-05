@@ -3,41 +3,47 @@
 HumanEval-Decompile, x86-64 assembly compiled with gcc `-O1`, 164 tasks, one answer per task and prompt.
 An answer passes when its C compiles and passes the task's tests.
 
-| Prompt | Muse Glimmer 30B | Gemma 4 31B |
-|---|---|---|
-| zero_shot | **39.0%** (31.9–46.7) | 18.9% (13.6–25.6) |
-| two_shot | **37.8%** (30.7–45.4) | 18.9% (13.6–25.6) |
-| structured | **40.2%** (33.0–47.9) | 25.6% (19.5–32.8) |
-| self_review | **39.6%** (32.5–47.3) | 18.3% (13.1–24.9) |
-| All prompts | **39.2%** (35.5–43.0) | 20.4% (17.5–23.7) |
+| Prompt | Qwen3.8 27B | Muse Glimmer 30B | Gemma 4 31B |
+|---|---|---|---|
+| zero_shot | **51.8%** (44.2–59.3) | 39.0% (31.9–46.7) | 18.9% (13.6–25.6) |
+| two_shot | **56.7%** (49.1–64.1) | 37.8% (30.7–45.4) | 18.9% (13.6–25.6) |
+| structured | **56.7%** (49.1–64.1) | 40.2% (33.0–47.9) | 25.6% (19.5–32.8) |
+| self_review | **61.0%** (53.3–68.1) | 39.6% (32.5–47.3) | 18.3% (13.1–24.9) |
+| All prompts | **56.6%** (52.7–60.3) | 39.2% (35.5–43.0) | 20.4% (17.5–23.7) |
 
 Pass rate, with the 95% confidence interval in brackets.
 
-Qwen3.8 27B will be added when its run finishes.
+## How each model was run
 
-## The two runs are not set up the same way
+| | Qwen3.8 27B | Muse Glimmer 30B | Gemma 4 31B |
+|---|---|---|---|
+| Thinking | On | On | **Off** (the profile's default) |
+| Thinking budget | 48k tokens | 48k tokens | None |
+| Max output tokens | 57,344 | 57,344 | 65,536 |
+| Sampling | temperature 1.0, top_p 0.95, top_k 20 | temperature 1.0, top_p 0.95, top_k 64 | temperature 0 |
+| Answers that hit the budget | 346 of 656 (53%) | 2 of 656 | n/a |
+| Answers cut off before finishing | 0 | 0 | 2 |
+| Average output per answer | 50,885 tokens, 27.0 min | 24,348 tokens, 9.7 min | 1,232 tokens, 2.1 min |
 
-| | Muse Glimmer 30B | Gemma 4 31B |
-|---|---|---|
-| Thinking | On | **Off** (the profile's default) |
-| Thinking budget | 48k tokens, then the model is told to answer | None |
-| Max output tokens | 57,344 | 65,536 |
-| Sampling | temperature 1.0, top_p 0.95, top_k 64 | temperature 0 |
-| Average output per answer | 24,348 tokens, 9.7 min | 1,232 tokens, 2.1 min |
-| Answers cut off before finishing | 0 | 2 |
-
-Gemma answered without reasoning first, so its numbers measure a different setup from Muse.
-Rerun Gemma with thinking on and the same 48k budget to compare the two models fairly.
-Both runs used the same four prompts (identical prompt versions) and the same grader.
+Qwen and Muse ran the same way, each with its model card's thinking-mode sampling, so they compare directly.
+Gemma answered without reasoning first, so its numbers measure a different setup.
+Rerun Gemma with thinking on and the same 48k budget to compare it fairly.
+All three runs used the same four prompts (identical prompt versions) and the same grader.
 
 ## What the numbers say
 
-- Muse passes about twice as many tasks as Gemma, and the gap holds for every prompt.
-- Muse barely changes with the prompt (37.8% to 40.2%). Its intervals overlap, so no prompt is clearly better for it.
-- Gemma does best with `structured` (25.6%), the only prompt that makes it reason step by step before answering. That fits with thinking being off.
-- Almost every Muse answer compiles (98.3%). Its failures are wrong behaviour, not broken code.
-- Gemma fails to compile 11% of the time and crashes on 8% of answers.
-- Muse rarely needed the thinking budget: only 2 of 820 requests reached 48k, both in `self_review`.
+- Qwen3.8 is the strongest model on every prompt, 17 points ahead of Muse overall. Their intervals don't overlap.
+- Qwen is the only model that gains from a prompt: `self_review` beats `zero_shot` (61.0% against 51.8%;
+  28 tasks gained, 13 lost, McNemar p = 0.03). Neither `two_shot` nor `structured` beats `zero_shot` significantly.
+- Muse barely changes with the prompt (37.8% to 40.2%).
+- Gemma does best with `structured` (25.6%), the only prompt that makes it reason step by step before answering.
+  That fits with thinking being off.
+- Qwen thinks far longer than the others. Half its answers reach the 48k budget. Those pass 37.3% of the time,
+  against 78.1% for answers that finish thinking on their own.
+- 20 Qwen `structured` answers were rerun: the first attempt was aborted when a server shut down at an hourly
+  handoff, and the harness saved the empty replies. All 656 Qwen answers in these results ended normally.
+- Almost every Muse answer compiles (98.3%), so its failures are wrong behaviour, not broken code.
+  Gemma fails to compile 11% of the time and crashes on 8% of answers.
 
 ## Thinking budget
 
@@ -46,10 +52,11 @@ The server stops the model's reasoning at 48k tokens and inserts
 so the model writes its answer instead of running out of tokens.
 `max_tokens` leaves another 8k for that answer. This is vLLM 0.34's `thinking_token_budget`,
 the method described in the Qwen3 Technical Report (arXiv 2505.09388, section 4.3).
+Without it, Qwen3.8 left 88% of answers unfinished at a 32k cap and 22% at 64k.
 
 ## Files
 
-- `summary.csv`: both models, one row per prompt plus an `all` row.
+- `summary.csv`: all models, one row per prompt plus an `all` row.
 - `<model>/summary.csv`: the same rows for one model.
 - `<model>/per_task.csv`: one row per task and prompt: result, whether it hit the thinking budget, whether it was cut off,
   requests made (`self_review` makes two), output tokens and minutes.
@@ -73,5 +80,5 @@ the method described in the Qwen3 Technical Report (arXiv 2505.09388, section 4.
 | `pass_rate_when_budget_hit`, `pass_rate_otherwise` | Pass rate split by whether the budget was hit |
 | `avg_output_tokens`, `avg_minutes` | Per answer, reasoning included |
 
-Source runs on OSC, in `/fs/ess/PAS3239/group2/Group-2/results/`: `bench-muse-glimmer-30b-fp8-budget48k` and
-`full-gemma-4-31b-fp8-O1-64k-1b26b3c`.
+Source runs on OSC, in `/fs/ess/PAS3239/group2/Group-2/results/`: `bench-qwen3.8-27b-fp8-budget48k`,
+`bench-muse-glimmer-30b-fp8-budget48k` and `full-gemma-4-31b-fp8-O1-64k-1b26b3c`.
