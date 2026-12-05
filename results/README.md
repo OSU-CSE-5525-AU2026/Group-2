@@ -70,6 +70,10 @@ Without it, Qwen3.8 left 88% of answers unfinished at a 32k cap and 22% at 64k.
   requests made (`self_review` makes two), output tokens and minutes.
 - `<model>/answers.jsonl`: the graded C code for every answer, with the grader's status and error.
 - `<model>/run-config.json`: the exact model, server and sampling settings of the run.
+- `figures/`: charts of these results as PNG and PDF, drawn by `plots.py` (needs matplotlib).
+  `pass_rate` is the table above, `outcomes` splits every answer by result, `prompt_effect` counts tasks each prompt gained
+  and lost against `zero_shot`, `thinking_length` shows pass rate by output length (`self_review` left out, since it makes two requests),
+  and `task_overlap` counts tasks by how many models solve them with at least one prompt.
 - `old/`: an October test run of gpt-oss-120b at `-O0`, not part of these results.
 
 ### Columns in `summary.csv`
