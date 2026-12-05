@@ -3,45 +3,53 @@
 HumanEval-Decompile, x86-64 assembly compiled with gcc `-O1`, 164 tasks, one answer per task and prompt.
 An answer passes when its C compiles and passes the task's tests.
 
-| Prompt | Qwen3.8 27B | Muse Glimmer 30B | Gemma 4 31B |
-|---|---|---|---|
-| zero_shot | **51.8%** (44.2–59.3) | 39.0% (31.9–46.7) | 18.9% (13.6–25.6) |
-| two_shot | **56.7%** (49.1–64.1) | 37.8% (30.7–45.4) | 18.9% (13.6–25.6) |
-| structured | **56.7%** (49.1–64.1) | 40.2% (33.0–47.9) | 25.6% (19.5–32.8) |
-| self_review | **61.0%** (53.3–68.1) | 39.6% (32.5–47.3) | 18.3% (13.1–24.9) |
-| All prompts | **56.6%** (52.7–60.3) | 39.2% (35.5–43.0) | 20.4% (17.5–23.7) |
+| Prompt | Qwen3.8 27B | Muse Glimmer 30B | Qwen3.6 35B-A3B | Gemma 4 31B |
+|---|---|---|---|---|
+| zero_shot | **51.8%** (44.2–59.3) | 39.0% (31.9–46.7) | 21.3% (15.8–28.2) | 18.9% (13.6–25.6) |
+| two_shot | **56.7%** (49.1–64.1) | 37.8% (30.7–45.4) | 23.8% (17.9–30.8) | 18.9% (13.6–25.6) |
+| structured | **56.7%** (49.1–64.1) | 40.2% (33.0–47.9) | 22.0% (16.3–28.9) | 25.6% (19.5–32.8) |
+| self_review | **61.0%** (53.3–68.1) | 39.6% (32.5–47.3) | 24.4% (18.5–31.5) | 18.3% (13.1–24.9) |
+| All prompts | **56.6%** (52.7–60.3) | 39.2% (35.5–43.0) | 22.9% (19.8–26.2) | 20.4% (17.5–23.7) |
 
 Pass rate, with the 95% confidence interval in brackets.
 
 ## How each model was run
 
-| | Qwen3.8 27B | Muse Glimmer 30B | Gemma 4 31B |
-|---|---|---|---|
-| Thinking | On | On | **Off** (the profile's default) |
-| Thinking budget | 48k tokens | 48k tokens | None |
-| Max output tokens | 57,344 | 57,344 | 65,536 |
-| Sampling | temperature 1.0, top_p 0.95, top_k 20 | temperature 1.0, top_p 0.95, top_k 64 | temperature 0 |
-| Answers that hit the budget | 346 of 656 (53%) | 2 of 656 | n/a |
-| Answers cut off before finishing | 0 | 0 | 2 |
-| Average output per answer | 50,885 tokens, 27.0 min | 24,348 tokens, 9.7 min | 1,232 tokens, 2.1 min |
+| | Qwen3.8 27B | Muse Glimmer 30B | Qwen3.6 35B-A3B | Gemma 4 31B |
+|---|---|---|---|---|
+| Thinking | On | On | On | **Off** (the profile's default) |
+| Thinking budget | 48k tokens | 48k tokens | 48k tokens | None |
+| Max output tokens | 57,344 | 57,344 | 57,344 | 65,536 |
+| Sampling | temperature 1.0, top_p 0.95, top_k 20 | temperature 1.0, top_p 0.95, top_k 64 | temperature 0.6, top_p 0.95, top_k 20 | temperature 0 |
+| Answers that hit the budget | 346 of 656 (53%) | 2 of 656 | 86 of 656 (13%) | n/a |
+| Answers cut off before finishing | 0 | 0 | 2 | 2 |
+| Average output per answer | 50,885 tokens, 27.0 min | 24,348 tokens, 9.7 min | 20,283 tokens, 7.1 min | 1,232 tokens, 2.1 min |
 
-Qwen and Muse ran the same way, each with its model card's thinking-mode sampling, so they compare directly.
+Qwen3.8, Muse and Qwen3.6 ran the same way, each with its model card's thinking-mode sampling, so they compare directly.
+Qwen3.6's card has two thinking presets; these runs use the one for precise coding tasks
+(the general preset is temperature 1.0 with presence_penalty 1.5).
 Gemma answered without reasoning first, so its numbers measure a different setup.
 Rerun Gemma with thinking on and the same 48k budget to compare it fairly.
-All three runs used the same four prompts (identical prompt versions) and the same grader.
+All four runs used the same four prompts (identical prompt versions) and the same grader.
 
 ## What the numbers say
 
 - Qwen3.8 is the strongest model on every prompt, 17 points ahead of Muse overall. Their intervals don't overlap.
-- Qwen is the only model that gains from a prompt: `self_review` beats `zero_shot` (61.0% against 51.8%;
-  28 tasks gained, 13 lost, McNemar p = 0.03). Neither `two_shot` nor `structured` beats `zero_shot` significantly.
-- Muse barely changes with the prompt (37.8% to 40.2%).
+- Qwen3.6 is far behind Qwen3.8 (22.9% against 56.6%), even with thinking on. It is a mixture-of-experts model
+  that uses about 3B parameters per token, against 27B for Qwen3.8, and it thinks less than half as long.
+- Qwen3.8 is the only model that gains from a prompt: `self_review` beats `zero_shot` (61.0% against 51.8%;
+  28 tasks gained, 13 lost, McNemar p = 0.03). No other prompt beats `zero_shot` significantly for any model.
+- Muse barely changes with the prompt (37.8% to 40.2%), and neither does Qwen3.6 (21.3% to 24.4%).
 - Gemma does best with `structured` (25.6%), the only prompt that makes it reason step by step before answering.
-  That fits with thinking being off.
-- Qwen thinks far longer than the others. Half its answers reach the 48k budget. Those pass 37.3% of the time,
+  That fits with thinking being off, but the gain over `zero_shot` falls just short of significance
+  (20 tasks gained, 9 lost, McNemar p = 0.06).
+- Qwen3.8 thinks far longer than the others. Half its answers reach the 48k budget. Those pass 37.3% of the time,
   against 78.1% for answers that finish thinking on their own.
-- 20 Qwen `structured` answers were rerun: the first attempt was aborted when a server shut down at an hourly
-  handoff, and the harness saved the empty replies. All 656 Qwen answers in these results ended normally.
+- Qwen3.6's 2 cut-off answers hit the thinking budget, then kept reasoning inside C comments in the answer
+  until the remaining 8k tokens ran out.
+- 20 Qwen3.8 `structured` answers were rerun: the first attempt was aborted when a server shut down at an hourly
+  handoff, and the harness saved the empty replies. The harness now resends aborted requests, and every answer
+  in these results ended normally or was cut off as listed above.
 - Almost every Muse answer compiles (98.3%), so its failures are wrong behaviour, not broken code.
   Gemma fails to compile 11% of the time and crashes on 8% of answers.
 
@@ -81,4 +89,4 @@ Without it, Qwen3.8 left 88% of answers unfinished at a 32k cap and 22% at 64k.
 | `avg_output_tokens`, `avg_minutes` | Per answer, reasoning included |
 
 Source runs on OSC, in `/fs/ess/PAS3239/group2/Group-2/results/`: `bench-qwen3.8-27b-fp8-budget48k`,
-`bench-muse-glimmer-30b-fp8-budget48k` and `full-gemma-4-31b-fp8-O1-64k-1b26b3c`.
+`bench-muse-glimmer-30b-fp8-budget48k`, `bench-qwen3.6-35b-fp8-budget48k` and `full-gemma-4-31b-fp8-O1-64k-1b26b3c`.
