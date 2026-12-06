@@ -1,0 +1,32 @@
+{
+  "experiment": "/fs/ess/PAS3239/group2/Group-2/experiments/full-gemma-4-31b-fp8-O1-64k-1b26b3c.yaml",
+  "results": "/fs/ess/PAS3239/group2/Group-2/results/full-gemma-4-31b-fp8-O1-64k-1b26b3c",
+  "model": "gemma-4-31b-fp8",
+  "server": "gemma-4-31b-fp8-akuppa123-64k",
+  "opt": [
+    "O1"
+  ],
+  "tasks": 164,
+  "prompts": [
+    "zero_shot",
+    "two_shot",
+    "structured",
+    "self_review"
+  ],
+  "samples": 1,
+  "expected": 656,
+  "params": {
+    "temperature": 0,
+    "max_tokens": 65536
+  },
+  "concurrency": 128,
+  "context_limit": 81920,
+  "prompt_versions": {
+    "zero_shot": "736e567f7852",
+    "two_shot": "858ee466cd85",
+    "structured": "a15bec850981",
+    "self_review": "b5c2173277c8"
+  },
+  "commit": "1b26b3c",
+  "thinking": "model default (Gemma profile: off)"
+}
